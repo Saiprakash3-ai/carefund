@@ -96,7 +96,7 @@
       ? `<figure data-i="${i}" class="${i === coverIdx ? "cover" : ""}" title="Click to use as cover photo"><img src="${ph.preview}" alt="Pet photo ${i + 1}">
           <button type="button" class="rm" data-rm="${i}" aria-label="Remove photo ${i + 1}">×</button>
           <figcaption>${i === coverIdx ? "★ Cover · " : ""}Appeal: top ${Math.max(1, Math.round(100 - ph.scores.appealPct))}%</figcaption></figure>`
-      : `<figure data-i="${i}"><div class="busy">${ph.error ? esc(ph.error) : "Analysing…"}</div><button type="button" class="rm" data-rm="${i}" aria-label="Remove photo ${i + 1}">×</button></figure>`).join("");
+      : `<figure data-i="${i}"><div class="busy">${ph.error ? esc(ph.error) : CarePhoto.isReady() ? "Analysing…" : "Downloading photo model (about 44 MB, first time only)…"}</div><button type="button" class="rm" data-rm="${i}" aria-label="Remove photo ${i + 1}">×</button></figure>`).join("");
     const b = bestIdx();
     $("#photoStatus").textContent = !photos.length ? "Add up to 6. CareFund scores each photo's appeal and picks the best cover."
       : b >= 0 && b !== coverIdx ? `Tip: photo ${b + 1} scores higher than your cover. Click it to make it the cover.`

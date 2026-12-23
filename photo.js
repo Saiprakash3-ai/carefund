@@ -4,7 +4,7 @@
   "use strict";
   const ORT_VERSION = "1.20.1";
   const ORT_BASE = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ORT_VERSION}/dist/`;
-  let sessionPromise = null;
+  let sessionPromise = null, ready = false;
 
   function loadScript(src) {
     return new Promise((res, rej) => {
@@ -20,7 +20,8 @@
         if (!root.ort) await loadScript(ORT_BASE + "ort.min.js");
         root.ort.env.wasm.wasmPaths = ORT_BASE;
         root.ort.env.wasm.numThreads = 1;      // works without cross-origin isolation headers on static hosts
-        return root.ort.InferenceSession.create(modelUrl, { executionProviders: ["wasm"] });
+        const sess = await root.ort.InferenceSession.create(modelUrl, { executionProviders: ["wasm"] });
+        ready = true; return sess;
       })().catch((e) => { sessionPromise = null; throw e; });
     }
     return sessionPromise;
@@ -61,5 +62,5 @@
               preview: thumbnail(bitmap, 256, 0.85), share: thumbnail(bitmap, 112, 0.6) };
   }
 
-  root.CarePhoto = { embed, decode, warm: (model) => session(model.photo.onnx) };
+  root.CarePhoto = { embed, decode, warm: (model) => session(model.photo.onnx), isReady: () => ready };
 })(self);
