@@ -1,4 +1,4 @@
-// CareFund photo model: EfficientNet-B0 (ONNX, ~8 MB, fetched only when a photo is first added) running on-device.
+// CareFund photo model: DINOv2 ViT-S/14 (ONNX, FP16 weights, ~44 MB, fetched only when a photo is first added) running on-device.
 // Preprocessing mirrors train.py: centre square crop -> 224x224 -> RGB/255 (ImageNet normalisation is in the graph).
 (function (root) {
   "use strict";

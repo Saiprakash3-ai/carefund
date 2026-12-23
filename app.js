@@ -10,7 +10,7 @@
     "Vaccinated", "Dewormed", "Sterilized", "Health", "Quantity", "Fee", "State", "PhotoAmt", "VideoAmt", "Description"];
   const COST_FIELDS = ["daily", "longDays", "cVacc", "cDeworm", "cSter", "cInjury"];
 
-  const [model, labels] = await Promise.all([fetch("model/model.json").then((r) => r.json()), fetch("model/labels.json").then((r) => r.json())]);
+  const [model, labels] = await Promise.all([fetch("model/model.json", { cache: "no-cache" }).then((r) => r.json()), fetch("model/labels.json").then((r) => r.json())]);
   const breedName = new Map(labels.breeds.map(([id, , n]) => [id, n]));
   const stateName = new Map(labels.states.map(([id, n]) => [id, n]));
   const form = $("#petForm");
@@ -334,6 +334,10 @@
   $("#metrics").innerHTML = `<h3>Validation (5-fold, grouped by rescuer)</h3><table><tr><th>Model</th><th class="num">QWK</th><th class="num">Accuracy</th><th class="num">Log loss</th></tr>` +
     Object.entries(mt).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="num">${v.qwk.toFixed(3)}</td><td class="num">${(v.acc * 100).toFixed(1)}%</td><td class="num">${v.logloss.toFixed(3)}</td></tr>`).join("") +
     `</table><p class="note">Expected-days error (MAE): ${model.mae_days.model} days with a photo, ${model.mae_days.no_photo} days without one, and ${model.mae_days.prior} days for the base rate alone. Photo appeal error (RMSE on Pawpularity): ${model.pawpularity.rmse} vs ${model.pawpularity.rmse_mean_only} for predicting the mean. The "ungrouped" row is a deliberate leakage check: mixing one rescuer's listings across folds inflates the score, so it is not our reported result.</p>`;
+
+  const pick = (re) => { const k = Object.keys(mt).find((n) => re.test(n)); return k ? mt[k].qwk.toFixed(3) : "–"; };
+  const jm = { main: pick(/CareFund/), lr: pick(/^logistic/), ug: pick(/ungrouped/) };
+  document.querySelectorAll("#judging [data-m]").forEach((el) => { el.textContent = jm[el.dataset.m]; });
 
   // ---------- boot ----------
   loadPet(EXAMPLES[0].pet);
