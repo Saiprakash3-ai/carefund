@@ -158,8 +158,11 @@
         <div class="card mt">
           <h2>Share a sponsor page</h2>
           <p class="sub">The page is encoded in the link itself, so nothing is uploaded and there's no server to pay for.</p>
-          <label>Your donation link (FPX/Billplz/ToyyibPay/Stripe/PayPal). Leave empty for sandbox mode.</label>
+          <label>Your donation link (FPX/Billplz/ToyyibPay/senangPay/Stripe/PayPal). Leave empty for sandbox mode.</label>
           <input id="payLink" type="url" placeholder="https://...">
+          <p class="sub" id="payLinkMsg" aria-live="polite"></p>
+          <label>This pet's PetFinder.my listing (optional, so donors can check the pet is real)</label>
+          <input id="listingLink" type="url" placeholder="https://www.petfinder.my/...">
           <div class="mt"><button class="btn" id="makeSponsor" type="button">Open sponsor page</button> <button class="btn ghost" id="copySponsor" type="button">Copy link</button> <span id="copied" class="sub"></span></div>
         </div>
       </div>
